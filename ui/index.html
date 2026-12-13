@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>LapiVac</title>
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #0d1016;
+  --sidebar: #11151d;
+  --card: #161b24;
+  --sub: #1c222e;
+  --hover: #232b3a;
+  --border: #262e3d;
+  --border-strong: #374257;
+  --text: #f3f6fb;
+  --muted: #98a4b8;
+  --dim: #66738a;
+  --blue: #3b82f6;
+  --blue-hover: #4f8fff;
+  --blue-soft: rgba(59, 130, 246, 0.16);
+  --mint: #34d399;
+  --mint-soft: rgba(52, 211, 153, 0.14);
+  --mint-border: rgba(52, 211, 153, 0.35);
+  --coral: #ff6b57;
+  --coral-soft: rgba(255, 107, 87, 0.14);
+  --coral-border: rgba(255, 107, 87, 0.38);
+  --amber: #fbbf24;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --dot: #232b3a;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5f9;
+  --sidebar: #ffffff;
+  --card: #ffffff;
+  --sub: #f6f8fc;
+  --hover: #ebf0f7;
+  --border: #dfe5ef;
+  --border-strong: #c4cfdf;
+  --text: #111621;
+  --muted: #526075;
+  --dim: #7c8aa0;
+  --blue: #2563eb;
+  --blue-hover: #1d4ed8;
+  --blue-soft: rgba(37, 99, 235, 0.11);
+  --mint: #059669;
+  --mint-soft: rgba(5, 150, 105, 0.11);
+  --mint-border: rgba(5, 150, 105, 0.32);
+  --coral: #dc2626;
+  --coral-soft: rgba(220, 38, 38, 0.10);
+  --coral-border: rgba(220, 38, 38, 0.32);
+  --amber: #d97706;
+  --shadow: 0 6px 22px rgba(15, 23, 42, 0.06);
+  --dot: #d7dfec;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+input, textarea { user-select: text; }
+
+body {
+  font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 214px;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 18px 14px 14px;
+  flex-shrink: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 2px 4px 18px;
+}
+
+.brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  image-rendering: pixelated;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+
+.brand-name { font-size: 19px; font-weight: 800; letter-spacing: -0.4px; line-height: 1.1; }
+.brand-sub { font-size: 11px; color: var(--dim); font-weight: 600; margin-top: 2px; }
+
+.side-section {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.9px;
+  color: var(--dim);
+  padding: 8px 10px 6px;
+  text-transform: uppercase;
+}
+
+.nav-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 4px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font: 600 13px/1.2 inherit;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.14s ease;
+}
+
+.nav-btn svg { width: 17px; height: 17px; flex-shrink: 0; opacity: 0.85; }
+.nav-btn:hover:not(:disabled) { background: var(--sub); color: var(--text); }
+.nav-btn.active {
+  background: var(--sub);
+  border-color: var(--border);
+  color: var(--text);
+  font-weight: 700;
+}
+.nav-btn.active::before {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--blue);
+}
+.nav-btn.active svg { color: var(--blue); opacity: 1; }
+.nav-btn:disabled { opacity: 0.38; cursor: default; }
+
+.packs-pill {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--sub);
+  color: var(--text);
+  font: 650 12.5px inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.packs-pill:hover { border-color: var(--blue); background: var(--blue-soft); }
+.packs-pill .left { display: flex; align-items: center; gap: 9px; }
+.packs-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue); }
+
+.side-footer {
+  margin-top: 10px;
+  padding: 0 4px;
+  font-size: 11px;
+  color: var(--dim);
+  line-height: 1.45;
+}
+
+/* Main workspace */
+.workspace {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 20px 10px;
+  gap: 12px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.topbar {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--shadow);
+  flex-shrink: 0;
+}
+
+.device-title { font-size: 15px; font-weight: 750; letter-spacing: -0.2px; white-space: nowrap; }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  background: var(--sub);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+.pill.mint { background: var(--mint-soft); border-color: var(--mint-border); color: var(--mint); }
+.pill.muted { color: var(--muted); font-weight: 600; }
+.live-dot {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+}
+
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--sub);
+  color: var(--text);
+  font: 600 12.5px/1.1 inherit;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.btn:hover:not(:disabled) { background: var(--hover); border-color: var(--border-strong); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.42; cursor: default; }
+.btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+
+.btn.primary {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(59, 130, 246, 0.28);
+}
+.btn.primary:hover:not(:disabled) { background: var(--blue-hover); border-color: var(--blue-hover); }
+
+.btn.hero {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 13.5px;
+  border-radius: 11px;
+}
+
+.btn.mint {
+  background: var(--mint-soft);
+  border-color: var(--mint-border);
+  color: var(--mint);
+  font-weight: 700;
+}
+.btn.mint:hover:not(:disabled) { background: rgba(52, 211, 153, 0.22); }
+
+.btn.coral {
+  background: var(--coral-soft);
+  border-color: var(--coral-border);
+  color: var(--coral);
+  font-weight: 700;
+}
+.btn.coral:hover:not(:disabled) { background: rgba(255, 107, 87, 0.24); }
+
+.btn.quiet {
+  background: transparent;
+  border-color: transparent;
+  color: var(--blue);
+}
+.btn.quiet:hover:not(:disabled) { background: var(--blue-soft); }
+
+/* Views */
+.view { display: none; flex: 1; min-height: 0; gap: 14px; }
+.view.active { display: flex; }
+.view.col { flex-direction: column; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.eyebrow {
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 3px;
+}
+.card-title { font-size: 16px; font-weight: 750; letter-spacing: -0.2px; }
+.muted-text { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+/* Map view */
+.map-card { flex: 1.85; padding: 14px; gap: 10px; }
+.control-card { flex: 1; min-width: 335px; max-width: 390px; gap: 12px; }
+
+.map-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.map-canvas-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg);
+}
+#mapCanvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+
+.map-float {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: rgba(22, 27, 36, 0.82);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 6px;
+}
+[data-theme="light"] .map-float { background: rgba(255, 255, 255, 0.88); }
+.map-float-row { display: flex; gap: 5px; }
+.map-float .btn { padding: 5px 9px; font-size: 12px; border-radius: 7px; }
+
+.layers-pop {
+  position: absolute;
+  right: 104px;
+  bottom: 12px;
+  background: var(--card);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: none;
+  flex-direction: column;
+  gap: 7px;
+  box-shadow: var(--shadow);
+  font-size: 12px;
+}
+.layers-pop.open { display: flex; }
+.layers-pop label { display: flex; align-items: center; gap: 7px; cursor: pointer; }
+
+.quick-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+
+/* Segmented Tabs (Apple style) */
+.seg-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+}
+.seg-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  padding: 7px 6px;
+  border-radius: 8px;
+  font: 650 12.5px inherit;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.seg-tab:hover { color: var(--text); }
+.seg-tab.active {
+  background: var(--sub);
+  border-color: var(--border-strong);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.tab-pane { display: none; flex-direction: column; gap: 12px; flex: 1; }
+.tab-pane.active { display: flex; }
+
+.field-label { font-size: 11.5px; font-weight: 650; color: var(--muted); margin-bottom: 5px; }
+
+.seg-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.seg-opt {
+  padding: 7px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--sub);
+  color: var(--muted);
+  font: 650 12px inherit;
+  cursor: pointer;
+  transition: all 0.13s ease;
+}
+.seg-opt:hover { color: var(--text); border-color: var(--border-strong); }
+.seg-opt.active { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 700; }
+
+.mode-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+
+/* 3D Tactile WASD Card */
+.wasd-card {
+  margin-top: auto;
+  background: var(--sub);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.wasd-head { display: flex; align-items: center; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
+.wasd-led { width: 9px; height: 9px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 8px var(--coral); transition: all 0.15s; }
+.wasd-led.active { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+
+.wasd-grid { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.wasd-row { display: flex; gap: 7px; }
+.keycap {
+  width: 46px;
+  height: 44px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  color: var(--text);
+  font: 750 15px inherit;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--border);
+  transition: all 0.08s ease;
+}
+.keycap:hover { border-color: var(--blue); color: var(--blue); }
+.keycap:active, .keycap.held {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--blue);
+}
+.wasd-hint { text-align: center; font-size: 11px; color: var(--dim); }
+
+/* Base station cards */
+.base-item {
+  background: var(--sub);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.base-item h4 { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+.base-item p { font-size: 11.5px; color: var(--muted); }
+
+/* Maintenance view */
+.split-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+.scroll-list { overflow-y: auto; display: flex; flex-direction: column; gap: 9px; padding-right: 4px; margin-top: 10px; }
+
+.cons-item {
+  background: var(--sub);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 11px 12px;
+}
+.cons-top { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.cons-name { font-weight: 700; font-size: 13px; flex: 1; }
+.cons-pct { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 11.5px; padding: 2px 7px; border-radius: 6px; background: var(--card); border: 1px solid var(--border); }
+.gauge-20 { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; margin-bottom: 6px; }
+.gauge-seg { height: 7px; border-radius: 2px; background: var(--border); }
+.gauge-seg.on-mint { background: var(--mint); }
+.gauge-seg.on-amber { background: var(--amber); }
+.gauge-seg.on-coral { background: var(--coral); }
+
+/* iOS Toggle Switch */
+.toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--sub);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+.toggle-row span { font-size: 12.5px; }
+.switch {
+  position: relative;
+  width: 38px;
+  height: 22px;
+  flex-shrink: 0;
+}
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider {
+  position: absolute;
+  inset: 0;
+  background: var(--border-strong);
+  border-radius: 99px;
+  transition: 0.18s;
+}
+.slider::before {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: #fff;
+  transition: 0.18s;
+}
+.switch input:checked + .slider { background: var(--blue); }
+.switch input:checked + .slider::before { transform: translateX(16px); }
+
+/* Voices view */
+.voices-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.input {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 7px 12px;
+  color: var(--text);
+  font: 13px inherit;
+  outline: none;
+}
+.input:focus { border-color: var(--blue); }
+.chip {
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--sub);
+  color: var(--muted);
+  font: 600 11.5px inherit;
+  cursor: pointer;
+}
+.chip.active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); font-weight: 700; }
+
+.voices-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 14px; flex: 1; min-height: 0; }
+.sound-table { width: 100%; border-collapse: collapse; }
+.sound-table th {
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--dim);
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-transform: uppercase;
+}
+.sound-table td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--border);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+.sound-table tr:hover td { background: var(--sub); }
+.sound-table tr.selected td { background: var(--blue-soft); }
+.mono { font-family: 'Cascadia Mono', Consolas, monospace; font-size: 11.5px; color: var(--muted); }
+
+#waveCanvas {
+  width: 100%;
+  height: 76px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  display: block;
+}
+
+/* Connect view */
+.connect-grid { display: grid; grid-template-columns: 1.3fr 1.3fr 1fr; gap: 12px; margin: 14px 0; }
+.feature-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.feature-card { background: var(--card); border: 1px solid var(--border); border-radius: 13px; padding: 16px; display: flex; flex-direction: column; gap: 7px; }
+
+.status-bar {
+  font-size: 11.5px;
+  color: var(--dim);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+  flex-shrink: 0;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+</style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img id="brandLogo" src="" alt="LapiVac" />
+      <div>
+        <div class="brand-name">LapiVac</div>
+        <div class="brand-sub" id="brandVer">v0.5.1 · Rust</div>
+      </div>
+    </div>
+
+    <div class="side-section">Principal</div>
+    <button class="nav-btn active" data-nav="map" onclick="switchPage('map')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+      Mapa y Limpieza
+    </button>
+    <button class="nav-btn" data-nav="maintenance" onclick="switchPage('maintenance')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+      Mantenimiento
+    </button>
+    <button class="nav-btn" data-nav="voices" onclick="switchPage('voices')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+      Voces y Audio
+    </button>
+    <button class="nav-btn" data-nav="settings" onclick="switchPage('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Ajustes
+    </button>
+
+    <button class="packs-pill" onclick="openPacksShortcut()">
+      <span class="left">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+        Packs de Voces
+      </span>
+      <span class="dot"></span>
+    </button>
+    <div class="side-footer">Conexión Wi-Fi local<br/>Sin nube · 100% privado</div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <main class="workspace">
+    <!-- Unified Top Bar -->
+    <header class="topbar">
+      <div class="device-title" id="topDevice">Conecta tu aspiradora robot</div>
+      <span class="pill mint" id="pillBattery" style="display:none">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="7" width="16" height="10" rx="2"/><line x1="22" y1="11" x2="22" y2="13"/></svg>
+        <span id="batText">92%</span>
+      </span>
+      <span class="pill" id="pillState" style="display:none"><span class="live-dot"></span><span id="stateText">Limpiando · Living</span></span>
+      <span class="pill muted" id="pillWifi" style="display:none">Wi-Fi -52 dBm</span>
+
+      <div class="topbar-right">
+        <button class="btn primary" id="btnTopUpdate" style="display:none" onclick="switchPage('settings')">Nueva versión</button>
+        <button class="btn" id="btnTheme" onclick="toggleTheme()">Tema claro</button>
+        <button class="btn" id="btnDisconnect" style="display:none" onclick="sendIpc('disconnect')">Desconectar</button>
+      </div>
+    </header>
+
+    <!-- VIEW: CONNECT -->
+    <section class="view col active" id="view-connect">
+      <div class="card">
+        <div class="eyebrow">Conexión local</div>
+        <div class="card-title">Vincula tu robot en la red Wi-Fi</div>
+        <div class="muted-text" style="margin-top:3px">Busca automáticamente tu aspiradora en la red o ingresa su dirección IP local.</div>
+
+        <div class="connect-grid">
+          <div>
+            <div class="field-label">Modelo</div>
+            <select class="input" id="profileSelect" style="width:100%">
+              <option value="0">Robot Serie AC701 (LiDAR + Base)</option>
+              <option value="1">Robot Serie Z1300 (Smart Nav)</option>
+              <option value="2">Otro modelo · experimental</option>
+            </select>
+          </div>
+          <div>
+            <div class="field-label">Dirección IP local</div>
+            <input class="input" id="ipInput" placeholder="Ej. 192.168.1.50" style="width:100%" />
+          </div>
+          <div>
+            <div class="field-label">Detección automática</div>
+            <button class="btn" id="btnScan" style="width:100%;height:34px" onclick="sendIpc('scan', {ip: document.getElementById('ipInput').value})">Buscar en mi red</button>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:14px;margin-bottom:12px">
+          <label style="display:flex;align-items:center;gap:7px;cursor:pointer;font-size:12.5px">
+            <input type="checkbox" id="factoryCreds" checked onchange="toggleCreds()" /> Usar acceso de fábrica (root)
+          </label>
+          <div id="customCreds" style="display:none;gap:8px;align-items:center">
+            <input class="input" id="userInput" value="root" placeholder="Usuario" style="width:110px;padding:5px 9px" />
+            <input class="input" id="passInput" type="password" placeholder="Contraseña" style="width:135px;padding:5px 9px" />
+          </div>
+        </div>
+
+        <div id="discoveredBox" style="display:none;margin-bottom:12px;gap:6px;flex-wrap:wrap"></div>
+
+        <div style="display:flex;align-items:center;gap:10px;margin-top:4px">
+          <button class="btn primary" style="padding:9px 22px" onclick="doConnect()">Conectar</button>
+          <button class="btn mint" style="padding:9px 18px" onclick="sendIpc('demo')">Abrir demostración interactiva</button>
+        </div>
+      </div>
+
+      <div class="feature-cards">
+        <div class="feature-card">
+          <span class="pill" style="align-self:flex-start;color:var(--blue);background:var(--blue-soft);border-color:transparent">Mapa 2D en vivo</span>
+          <div style="font-weight:750;font-size:14px">Control y envío a puntos</div>
+          <div class="muted-text">Visualiza habitaciones, trayectoria LiDAR, base de carga y maneja el robot en tiempo real con las teclas W A S D.</div>
+        </div>
+        <div class="feature-card">
+          <span class="pill" style="align-self:flex-start;color:var(--mint);background:var(--mint-soft);border-color:transparent">Estación y repuestos</span>
+          <div style="font-weight:750;font-size:14px">Cuidado del equipo</div>
+          <div class="muted-text">Consulta el desgaste de cepillos, filtro HEPA y paños, y controla el lavado o secado en la estación base.</div>
+        </div>
+        <div class="feature-card">
+          <span class="pill" style="align-self:flex-start;color:var(--coral);background:var(--coral-soft);border-color:transparent">Voces a tu gusto</span>
+          <div style="font-weight:750;font-size:14px">Audio nativo y backups</div>
+          <div class="muted-text">Escucha los avisos en tu PC, visualiza su forma de onda y personaliza cada voz con copia de seguridad verificada.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: MAP & CONTROL -->
+    <section class="view" id="view-map">
+      <div class="card map-card">
+        <div class="map-head">
+          <div>
+            <span style="font-weight:750;font-size:15px">Mapa 2D · Planta Principal</span>
+            <span class="muted-text" style="margin-left:8px" id="mapAreaText">~28.7 m²</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span id="targetLabel" style="font-size:12px;color:var(--coral);font-weight:650"></span>
+            <button class="btn coral" id="btnGoto" style="display:none;padding:5px 12px" onclick="sendIpc('mode', {mode: 13})">Ir al punto</button>
+          </div>
+        </div>
+
+        <div class="map-canvas-wrap">
+          <canvas id="mapCanvas"></canvas>
+          <div class="layers-pop" id="layersPop">
+            <label><input type="checkbox" checked onchange="mapOpt.rooms=this.checked;drawMap()" /> Ambientes</label>
+            <label><input type="checkbox" checked onchange="mapOpt.route=this.checked;drawMap()" /> Recorrido</label>
+            <label><input type="checkbox" checked onchange="mapOpt.carpets=this.checked;drawMap()" /> Alfombras</label>
+          </div>
+          <div class="map-float">
+            <div class="map-float-row">
+              <button class="btn" style="flex:1" onclick="zoomMap(0.2)">+</button>
+              <button class="btn" style="flex:1" onclick="zoomMap(-0.2)">−</button>
+            </div>
+            <button class="btn" onclick="resetZoom()">Centrar</button>
+            <button class="btn" onclick="document.getElementById('layersPop').classList.toggle('open')">Capas</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card control-card">
+        <div style="font-size:15.5px;font-weight:750">Consola de Control</div>
+
+        <button class="btn primary hero" onclick="sendIpc('mode', {mode: 1})">
+          <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          Limpiar toda la casa
+        </button>
+
+        <div class="quick-row">
+          <button class="btn" onclick="sendIpc('mode', {mode: 15})">Pausar</button>
+          <button class="btn coral" onclick="sendIpc('mode', {mode: 16})">Detener</button>
+          <button class="btn mint" onclick="sendIpc('mode', {mode: 9})">Base</button>
+        </div>
+
+        <div class="seg-tabs">
+          <button class="seg-tab active" data-tab="clean" onclick="switchTab('clean')">Limpieza</button>
+          <button class="seg-tab" data-tab="base" onclick="switchTab('base')">Base</button>
+          <button class="seg-tab" data-tab="manual" onclick="switchTab('manual')">Manual</button>
+        </div>
+
+        <!-- TAB: LIMPIEZA -->
+        <div class="tab-pane active" id="tab-clean">
+          <div>
+            <div class="field-label">Potencia de succión</div>
+            <div class="seg-group" id="suctionGroup">
+              <button class="seg-opt" data-lvl="0" onclick="setSuction(0)">Silencio</button>
+              <button class="seg-opt" data-lvl="2" onclick="setSuction(2)">Normal</button>
+              <button class="seg-opt active" data-lvl="3" onclick="setSuction(3)">Turbo</button>
+              <button class="seg-opt" data-lvl="4" onclick="setSuction(4)">Máx</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="field-label">Modo de limpieza</div>
+            <div class="mode-pills">
+              <button class="btn mint" id="btnModeVac" onclick="toggleCleanMode('vac')">Aspirar</button>
+              <button class="btn" id="btnModeMop" onclick="toggleCleanMode('mop')">Fregar</button>
+            </div>
+          </div>
+
+          <div class="wasd-card">
+            <div class="wasd-head">
+              <span>Control Manual</span>
+              <span class="wasd-led" id="wasdLed1"></span>
+            </div>
+            <div class="wasd-grid">
+              <button class="keycap" data-dir="3" onclick="sendManual(3)">W</button>
+              <div class="wasd-row">
+                <button class="keycap" data-dir="0" onclick="sendManual(0)">A</button>
+                <button class="keycap" data-dir="2" onclick="sendManual(2)">S</button>
+                <button class="keycap" data-dir="1" onclick="sendManual(1)">D</button>
+              </div>
+            </div>
+            <div class="wasd-hint">Teclas W A S D · Espacio para detener</div>
+          </div>
+        </div>
+
+        <!-- TAB: BASE -->
+        <div class="tab-pane" id="tab-base">
+          <div class="base-item">
+            <div><h4>Lavado de mopas</h4><p>Enjuaga los paños rotativos en la bandeja.</p></div>
+            <button class="btn" onclick="sendIpc('mode', {mode: 30})">Lavar</button>
+          </div>
+          <div class="base-item">
+            <div><h4>Secado con aire</h4><p>Seca las mopas para evitar humedad y olores.</p></div>
+            <button class="btn" onclick="sendIpc('mode', {mode: 32})">Secar</button>
+          </div>
+          <div class="base-item">
+            <div><h4>Recolección de polvo</h4><p>Vacía el depósito interno en la bolsa de la base.</p></div>
+            <button class="btn" onclick="sendIpc('mode', {mode: 31})">Vaciar</button>
+          </div>
+          <div class="base-item">
+            <div><h4>Limpieza de bordes</h4><p>Recorre perímetros y zócalos de la casa.</p></div>
+            <button class="btn mint" onclick="sendIpc('mode', {mode: 10})">Iniciar</button>
+          </div>
+        </div>
+
+        <!-- TAB: MANUAL -->
+        <div class="tab-pane" id="tab-manual">
+          <div class="wasd-card" style="margin-top:0;padding:18px">
+            <div class="wasd-head">
+              <span>Conducción directa</span>
+              <span class="wasd-led" id="wasdLed2"></span>
+            </div>
+            <div class="wasd-grid" style="margin:8px 0">
+              <button class="keycap" style="width:58px;height:52px" data-dir="3" onclick="sendManual(3)">W</button>
+              <div class="wasd-row">
+                <button class="keycap" style="width:58px;height:52px" data-dir="0" onclick="sendManual(0)">A</button>
+                <button class="keycap" style="width:58px;height:52px" data-dir="2" onclick="sendManual(2)">S</button>
+                <button class="keycap" style="width:58px;height:52px" data-dir="1" onclick="sendManual(1)">D</button>
+              </div>
+            </div>
+            <button class="btn coral" style="width:100%" onclick="sendManual(4)">Detener (Espacio)</button>
+          </div>
+          <button class="btn" style="width:100%;padding:10px" onclick="sendIpc('locate')">Buscar robot (emitir sonido)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: MAINTENANCE -->
+    <section class="view" id="view-maintenance">
+      <div class="split-2">
+        <div class="card">
+          <div class="eyebrow">Repuestos y desgaste</div>
+          <div class="card-title">Estado de los componentes</div>
+          <div class="muted-text" style="margin-top:2px">Revisa la vida útil estimada de cada pieza y reinicia su contador al reemplazarla.</div>
+          <div class="scroll-list" id="consumablesList"></div>
+        </div>
+        <div class="card">
+          <div class="eyebrow">Comportamiento inteligente</div>
+          <div class="card-title">Automatizaciones de limpieza y base</div>
+          <div class="muted-text" style="margin-top:2px">Personaliza cómo reacciona tu robot ante alfombras, mopas y horarios nocturnos.</div>
+          <div class="scroll-list" id="automationsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: VOICES -->
+    <section class="view col" id="view-voices">
+      <div class="voices-bar">
+        <input class="input" id="voiceSearch" placeholder="Buscar por frase o archivo (.wav)…" style="width:270px" oninput="renderVoices()" />
+        <button class="chip active" onclick="setVoiceCat('Todos', this)">Todos</button>
+        <button class="chip" onclick="setVoiceCat('Limpieza', this)">Limpieza</button>
+        <button class="chip" onclick="setVoiceCat('Batería y base', this)">Batería y base</button>
+        <button class="chip" onclick="setVoiceCat('Alertas', this)">Alertas</button>
+        <button class="chip" onclick="setVoiceCat('Sistema', this)">Sistema</button>
+      </div>
+      <div class="voices-grid">
+        <div class="card" style="padding:8px">
+          <div style="overflow-y:auto;flex:1">
+            <table class="sound-table">
+              <thead><tr><th>Referencia</th><th>Archivo</th><th>Duración</th></tr></thead>
+              <tbody id="voicesBody"></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card" style="gap:12px">
+          <div>
+            <div class="eyebrow">Inspector de audio</div>
+            <div class="card-title" id="selVoiceTitle">Elige un sonido</div>
+            <div class="mono" id="selVoiceMeta" style="margin-top:3px">—</div>
+          </div>
+          <canvas id="waveCanvas"></canvas>
+          <div style="display:flex;gap:8px">
+            <button class="btn primary" style="flex:1" onclick="sendIpc('play_sound', {idx: selectedVoiceIdx})">Reproducir en PC</button>
+            <button class="btn" id="btnPlayRobot" onclick="sendIpc('play_remote', {idx: selectedVoiceIdx})">Probar en robot</button>
+          </div>
+          <button class="btn" style="width:100%" onclick="sendIpc('replace_sound', {idx: selectedVoiceIdx})">Elegir nuevo archivo (.wav)…</button>
+          <div class="muted-text" style="margin-top:auto">Audio nativo en Rust (rodio). El backup original protege tus sonidos de fábrica.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: SETTINGS -->
+    <section class="view col" id="view-settings">
+      <div class="card" style="gap:10px">
+        <div class="eyebrow">Actualizaciones automáticas</div>
+        <div class="card-title" id="settingsVerTitle">LapiVac v0.5.1 (Nativo en Rust)</div>
+        <div class="muted-text" id="updateStatusText">Comprueba automáticamente si hay una versión más nueva en GitHub Releases con verificación SHA-256.</div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button class="btn" onclick="sendIpc('check_updates')">Buscar actualizaciones ahora</button>
+          <button class="btn primary" id="btnInstallUpdate" style="display:none" onclick="sendIpc('install_update')">Instalar actualización</button>
+        </div>
+      </div>
+
+      <div class="card" style="gap:10px">
+        <div class="eyebrow">Copia de seguridad</div>
+        <div class="card-title">Respaldo original de voces</div>
+        <div class="muted-text" id="backupStatusText">Guarda una copia verificada de los sonidos de fábrica antes del primer cambio.</div>
+        <div style="display:flex;gap:10px;margin-top:4px">
+          <button class="btn primary" onclick="sendIpc('create_backup')">Crear backup ahora</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="status-bar">
+      <span id="statusLine">Conecta tu aspiradora por Wi-Fi local o abre la demostración.</span>
+      <span id="footerRight">LapiVac · Rust nativo</span>
+    </footer>
+  </main>
+
+<script>
+let state = {
+  connected: false,
+  is_demo: false,
+  device_title: '',
+  version: '0.5.1',
+  map: null,
+  sounds: [],
+  consumables: [],
+  automations: [],
+  suction: 3,
+  clean_vac: true,
+  clean_mop: false,
+  target: [42, 82],
+  status: '',
+  update: null,
+  backup_created: false
+};
+
+let currentPage = 'map';
+let selectedVoiceIdx = 0;
+let voiceCat = 'Todos';
+let mapOpt = { rooms: true, route: true, carpets: true, zoom: 1.0 };
+
+function sendIpc(cmd, payload = {}) {
+  if (window.ipc && window.ipc.postMessage) {
+    window.ipc.postMessage(JSON.stringify({ cmd, ...payload }));
+  }
+}
+
+function toggleTheme() {
+  const html = document.documentElement;
+  const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.getElementById('btnTheme').textContent = next === 'dark' ? 'Tema claro' : 'Tema oscuro';
+  drawMap();
+  drawWave();
+}
+
+function toggleCreds() {
+  const f = document.getElementById('factoryCreds').checked;
+  document.getElementById('customCreds').style.display = f ? 'none' : 'flex';
+}
+
+function doConnect() {
+  sendIpc('connect', {
+    profile: parseInt(document.getElementById('profileSelect').value, 10),
+    ip: document.getElementById('ipInput').value.trim(),
+    factory: document.getElementById('factoryCreds').checked,
+    user: document.getElementById('userInput').value.trim(),
+    pass: document.getElementById('passInput').value
+  });
+}
+
+function switchPage(name) {
+  if (!state.connected) return;
+  currentPage = name;
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === name));
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-' + name).classList.add('active');
+  if (name === 'map') setTimeout(drawMap, 20);
+  if (name === 'voices') setTimeout(drawWave, 20);
+}
+
+function openPacksShortcut() {
+  if (!state.connected) sendIpc('demo');
+  setTimeout(() => switchPage('voices'), 60);
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.seg-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+
+function setSuction(lvl) {
+  state.suction = lvl;
+  document.querySelectorAll('#suctionGroup .seg-opt').forEach(b => b.classList.toggle('active', parseInt(b.dataset.lvl, 10) === lvl));
+  sendIpc('suction', { level: lvl });
+}
+
+function toggleCleanMode(which) {
+  if (which === 'vac') state.clean_vac = !state.clean_vac;
+  if (which === 'mop') state.clean_mop = !state.clean_mop;
+  const bv = document.getElementById('btnModeVac');
+  const bm = document.getElementById('btnModeMop');
+  bv.className = state.clean_vac ? 'btn mint' : 'btn';
+  bm.className = state.clean_mop ? 'btn primary' : 'btn';
+  sendIpc('status', { text: 'Modo actualizado: ' + (state.clean_vac && state.clean_mop ? 'Aspirar y fregar' : state.clean_vac ? 'Solo aspirar' : 'Solo fregar') });
+}
+
+function sendManual(dir) {
+  sendIpc('manual', { dir });
+}
+
+function zoomMap(d) { mapOpt.zoom = Math.max(0.7, Math.min(2.2, +(mapOpt.zoom + d).toFixed(2))); drawMap(); }
+function resetZoom() { mapOpt.zoom = 1.0; drawMap(); }
+
+function setVoiceCat(cat, el) {
+  voiceCat = cat;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  renderVoices();
+}
+
+function renderAll() {
+  document.getElementById('brandVer').textContent = `v${state.version} · Rust`;
+  document.getElementById('settingsVerTitle').textContent = `LapiVac v${state.version} (Nativo en Rust)`;
+  document.getElementById('statusLine').textContent = state.status || '';
+
+  document.querySelectorAll('.nav-btn').forEach(b => b.disabled = !state.connected);
+  document.getElementById('pillBattery').style.display = state.connected ? 'inline-flex' : 'none';
+  document.getElementById('pillState').style.display = state.connected ? 'inline-flex' : 'none';
+  document.getElementById('pillWifi').style.display = state.connected ? 'inline-flex' : 'none';
+  document.getElementById('btnDisconnect').style.display = state.connected ? 'inline-flex' : 'none';
+
+  if (state.connected) {
+    document.getElementById('topDevice').textContent = state.device_title;
+    if (state.map) {
+      document.getElementById('batText').textContent = state.map.battery + '%';
+      document.getElementById('stateText').textContent = state.map.mode_text;
+      document.getElementById('pillWifi').textContent = `Wi-Fi ${state.map.wifi_rssi} dBm`;
+    }
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + currentPage).classList.add('active');
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.nav === currentPage));
+  } else {
+    document.getElementById('topDevice').textContent = 'Conecta tu aspiradora robot';
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-connect').classList.add('active');
+  }
+
+  if (state.target && state.connected) {
+    document.getElementById('targetLabel').textContent = `Destino (${state.target[0]}, ${state.target[1]})`;
+    document.getElementById('btnGoto').style.display = 'inline-flex';
+  } else {
+    document.getElementById('targetLabel').textContent = '';
+    document.getElementById('btnGoto').style.display = 'none';
+  }
+
+  if (state.update) {
+    document.getElementById('btnTopUpdate').style.display = 'inline-flex';
+    document.getElementById('btnTopUpdate').textContent = `Actualizar v${state.update.latest}`;
+    document.getElementById('btnInstallUpdate').style.display = 'inline-flex';
+    document.getElementById('btnInstallUpdate').textContent = `Instalar v${state.update.latest}`;
+    document.getElementById('updateStatusText').textContent = `Nueva versión disponible: v${state.update.latest} (actual: v${state.version}).`;
+  }
+
+  if (state.backup_created) {
+    document.getElementById('backupStatusText').textContent = 'Backup original verificado por SHA-256 guardado en este PC.';
+  }
+
+  renderMaintenance();
+  renderVoices();
+  drawMap();
+}
+
+function renderMaintenance() {
+  const cList = document.getElementById('consumablesList');
+  cList.innerHTML = '';
+  for (const c of state.consumables || []) {
+    const activeSegs = Math.round((c.pct / 100) * 20);
+    const cls = c.pct >= 50 ? 'on-mint' : c.pct >= 20 ? 'on-amber' : 'on-coral';
+    let segs = '';
+    for (let i = 0; i < 20; i++) segs += `<div class="gauge-seg ${i < activeSegs ? cls : ''}"></div>`;
+    const el = document.createElement('div');
+    el.className = 'cons-item';
+    el.innerHTML = `
+      <div class="cons-top">
+        <span class="cons-name">${c.name}</span>
+        <span class="cons-pct">${Math.round(c.pct)}%</span>
+        <button class="btn quiet" style="padding:3px 8px;font-size:11.5px" onclick="sendIpc('reset_consumable',{key:'${c.key}'})">Reiniciar</button>
+      </div>
+      <div class="gauge-20">${segs}</div>
+      <div class="muted-text" style="font-size:11px">${c.hint}</div>`;
+    cList.appendChild(el);
+  }
+
+  const aList = document.getElementById('automationsList');
+  aList.innerHTML = '';
+  for (const a of state.automations || []) {
+    const row = document.createElement('label');
+    row.className = 'toggle-row';
+    row.innerHTML = `
+      <span>${a.label}</span>
+      <span class="switch"><input type="checkbox" ${a.enabled ? 'checked' : ''} onchange="sendIpc('toggle_auto',{key:'${a.key}',val:this.checked})" /><span class="slider"></span></span>`;
+    aList.appendChild(row);
+  }
+}
+
+function renderVoices() {
+  const q = (document.getElementById('voiceSearch')?.value || '').toLowerCase();
+  const tbody = document.getElementById('voicesBody');
+  tbody.innerHTML = '';
+  (state.sounds || []).forEach((s, idx) => {
+    if (voiceCat !== 'Todos' && s.category !== voiceCat) return;
+    if (q && !s.label.toLowerCase().includes(q) && !s.filename.toLowerCase().includes(q)) return;
+    const tr = document.createElement('tr');
+    if (idx === selectedVoiceIdx) tr.className = 'selected';
+    tr.onclick = () => { selectedVoiceIdx = idx; renderVoices(); drawWave(); };
+    tr.ondblclick = () => sendIpc('play_sound', { idx });
+    tr.innerHTML = `<td style="font-weight:600">${s.label}</td><td class="mono">${s.filename}</td><td class="mono">${s.duration.toFixed(1)} s</td>`;
+    tbody.appendChild(tr);
+  });
+  const sel = state.sounds[selectedVoiceIdx];
+  if (sel) {
+    document.getElementById('selVoiceTitle').textContent = sel.label;
+    document.getElementById('selVoiceMeta').textContent = `${sel.filename} · ${sel.rate} Hz · ${sel.duration.toFixed(1)} s`;
+  }
+  document.getElementById('btnPlayRobot').disabled = state.is_demo;
+  drawWave();
+}
+
+function drawWave() {
+  const c = document.getElementById('waveCanvas');
+  if (!c || !c.clientWidth) return;
+  const dpr = window.devicePixelRatio || 1;
+  c.width = c.clientWidth * dpr;
+  c.height = c.clientHeight * dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const w = c.clientWidth, h = c.clientHeight;
+  ctx.clearRect(0, 0, w, h);
+  const sel = state.sounds[selectedVoiceIdx];
+  const peaks = sel ? sel.peaks : [];
+  if (!peaks.length) return;
+  const step = (w - 16) / peaks.length;
+  const col = getComputedStyle(document.documentElement).getPropertyValue('--mint').trim();
+  ctx.fillStyle = col;
+  peaks.forEach((pk, i) => {
+    const bh = Math.max(4, pk * (h - 18));
+    const x = 8 + i * step;
+    const y = (h - bh) / 2;
+    ctx.beginPath();
+    ctx.roundRect(x, y, Math.max(2, step * 0.62), bh, 2);
+    ctx.fill();
+  });
+}
+
+let mapTransform = { ox: 0, oy: 0, scale: 1 };
+
+function drawMap() {
+  const c = document.getElementById('mapCanvas');
+  if (!c || !c.clientWidth || !state.map) return;
+  const dpr = window.devicePixelRatio || 1;
+  c.width = c.clientWidth * dpr;
+  c.height = c.clientHeight * dpr;
+  const ctx = c.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const w = c.clientWidth, h = c.clientHeight;
+  const dark = document.documentElement.getAttribute('data-theme') !== 'light';
+  const mf = state.map;
+
+  ctx.clearRect(0, 0, w, h);
+
+  // Dot-grid background
+  ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--dot').trim();
+  for (let y = 14; y < h; y += 18) {
+    for (let x = 14; x < w; x += 18) {
+      ctx.beginPath();
+      ctx.arc(x, y, 1.0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  const pad = 28;
+  const scale = Math.min((w - pad * 2) / mf.width, (h - pad * 2) / mf.height) * mapOpt.zoom;
+  const dw = mf.width * scale, dh = mf.height * scale;
+  const ox = (w - dw) / 2, oy = (h - dh) / 2;
+  mapTransform = { ox, oy, scale };
+
+  const roomColors = dark
+    ? { 5: '#152540', 6: '#422d18', 7: '#252b36', 8: '#2c223e', 9: '#15312c', 0: '#1c2330' }
+    : { 5: '#dbeafe', 6: '#fef3c7', 7: '#e5e7eb', 8: '#ede9fe', 9: '#d1fae5', 0: '#e2e8f0' };
+  const wallCol = dark ? '#55637a' : '#334155';
+
+  const acc = {};
+  for (let gy = 0; gy < mf.height; gy++) {
+    const off = gy * mf.width;
+    let gx = 0;
+    while (gx < mf.width) {
+      const val = mf.grid[off + gx];
+      let run = 1;
+      while (gx + run < mf.width && mf.grid[off + gx + run] === val) run++;
+      if (val !== 0) {
+        if (val === 1) ctx.fillStyle = wallCol;
+        else if (mapOpt.rooms && val >= 5) {
+          ctx.fillStyle = roomColors[val] || roomColors[0];
+          if (!acc[val]) acc[val] = [0, 0, 0];
+          acc[val][0] += (gx + run / 2) * run;
+          acc[val][1] += gy * run;
+          acc[val][2] += run;
+        } else ctx.fillStyle = roomColors[0];
+        ctx.fillRect(ox + gx * scale, oy + gy * scale, run * scale + 0.5, scale + 0.5);
+      }
+      gx += run;
+    }
+  }
+
+  // Carpet overlay
+  if (mapOpt.carpets && mf.carpet) {
+    ctx.fillStyle = dark ? 'rgba(96, 165, 250, 0.14)' : 'rgba(37, 99, 235, 0.12)';
+    for (let gy = 0; gy < mf.height; gy += 2) {
+      for (let gx = 0; gx < mf.width; gx += 2) {
+        if (mf.carpet[gy * mf.width + gx]) {
+          ctx.fillRect(ox + gx * scale, oy + gy * scale, scale * 1.4, scale * 1.4);
+        }
+      }
+    }
+  }
+
+  // Route with smooth glow
+  if (mapOpt.route && mf.route && mf.route.length >= 2) {
+    ctx.save();
+    ctx.strokeStyle = dark ? '#60a5fa' : '#2563eb';
+    ctx.lineWidth = 1.8;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.shadowColor = dark ? 'rgba(59, 130, 246, 0.65)' : 'rgba(37, 99, 235, 0.35)';
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    mf.route.forEach(([rx, ry], i) => {
+      const px = ox + rx * scale, py = oy + ry * scale;
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // Room Labels
+  if (mapOpt.rooms) {
+    const names = { 5: 'Living', 6: 'Cocina', 7: 'Pasillo', 8: 'Dormitorio', 9: 'Estudio' };
+    ctx.font = '600 13px "Segoe UI Variable", "Segoe UI", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = dark ? 'rgba(243, 246, 251, 0.88)' : '#1e293b';
+    for (const [rid, [sx, sy, cnt]] of Object.entries(acc)) {
+      if (cnt > 40 && names[rid]) {
+        ctx.fillText(names[rid], ox + (sx / cnt) * scale, oy + (sy / cnt) * scale);
+      }
+    }
+  }
+
+  // Dock beacon
+  const dx = ox + mf.charger_x * scale, dy = oy + mf.charger_y * scale;
+  ctx.fillStyle = dark ? '#112a23' : '#d1fae5';
+  ctx.strokeStyle = dark ? '#34d399' : '#059669';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.roundRect(dx - 8, dy - 8, 16, 16, 4);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = dark ? '#34d399' : '#059669';
+  ctx.beginPath();
+  ctx.arc(dx, dy, 3, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Robot + Radial LiDAR Cone
+  const rx = ox + mf.robot_x * scale, ry = oy + mf.robot_y * scale;
+  const coneR = 54 * Math.min(1.4, Math.max(0.8, mapOpt.zoom));
+  const grad = ctx.createRadialGradient(rx, ry, 4, rx, ry, coneR);
+  grad.addColorStop(0, 'rgba(96, 165, 250, 0.42)');
+  grad.addColorStop(1, 'rgba(96, 165, 250, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.beginPath();
+  ctx.moveTo(rx, ry);
+  ctx.arc(rx, ry, coneR, mf.robot_angle - 0.55, mf.robot_angle + 0.55);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle = '#e2e8f0';
+  ctx.strokeStyle = '#0f172a';
+  ctx.lineWidth = 2.2;
+  ctx.beginPath();
+  ctx.arc(rx, ry, 11.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#3b82f6';
+  ctx.beginPath();
+  ctx.arc(rx, ry, 4.2, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Coral Target Pin
+  if (state.target) {
+    const tx = ox + state.target[0] * scale, ty = oy + state.target[1] * scale;
+    ctx.save();
+    ctx.setLineDash([5, 4]);
+    ctx.strokeStyle = 'rgba(255, 107, 87, 0.65)';
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.moveTo(rx, ry);
+    ctx.lineTo(tx, ty);
+    ctx.stroke();
+    ctx.restore();
+
+    ctx.fillStyle = '#ff6b57';
+    ctx.beginPath();
+    ctx.arc(tx, ty, 8, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(tx, ty, 3, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.font = '600 11px "Segoe UI", sans-serif';
+    ctx.fillStyle = dark ? '#f3f6fb' : '#111621';
+    ctx.textAlign = 'center';
+    ctx.fillText('Punto de envío', tx, ty + 18);
+  }
+}
+
+document.getElementById('mapCanvas').addEventListener('click', (e) => {
+  if (!state.map) return;
+  const r = e.target.getBoundingClientRect();
+  const gx = Math.floor((e.clientX - r.left - mapTransform.ox) / mapTransform.scale);
+  const gy = Math.floor((e.clientY - r.top - mapTransform.oy) / mapTransform.scale);
+  if (gx >= 0 && gx < state.map.width && gy >= 0 && gy < state.map.height) {
+    state.target = [gx, gy];
+    sendIpc('set_target', { x: gx, y: gy });
+    renderAll();
+  }
+});
+
+// Keyboard WASD + Space control
+const keyMap = { KeyW: 3, KeyA: 0, KeyS: 2, KeyD: 1, Space: 4 };
+window.addEventListener('keydown', (e) => {
+  if (!state.connected || currentPage !== 'map') return;
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement?.tagName)) return;
+  if (e.code in keyMap && !e.repeat) {
+    e.preventDefault();
+    const dir = keyMap[e.code];
+    document.querySelectorAll(`.keycap[data-dir="${dir}"]`).forEach(k => k.classList.add('held'));
+    document.querySelectorAll('.wasd-led').forEach(l => l.classList.add('active'));
+    sendManual(dir);
+  }
+});
+window.addEventListener('keyup', (e) => {
+  if (e.code in keyMap) {
+    const dir = keyMap[e.code];
+    document.querySelectorAll(`.keycap[data-dir="${dir}"]`).forEach(k => k.classList.remove('held'));
+    document.querySelectorAll('.wasd-led').forEach(l => l.classList.remove('active'));
+  }
+});
+
+window.addEventListener('resize', () => { drawMap(); drawWave(); });
+
+// Entrypoint called by Rust backend
+window.__LAPIVAC_STATE__ = function(next) {
+  state = Object.assign(state, next);
+  if (next.logo_data_url) document.getElementById('brandLogo').src = next.logo_data_url;
+  if (next.discovered) {
+    const box = document.getElementById('discoveredBox');
+    box.innerHTML = '';
+    box.style.display = next.discovered.length ? 'flex' : 'none';
+    for (const d of next.discovered) {
+      const b = document.createElement('button');
+      b.className = 'btn';
+      b.textContent = (d.has_robot_ports ? '★ ' : '') + d.ip;
+      b.onclick = () => { document.getElementById('ipInput').value = d.ip; };
+      box.appendChild(b);
+    }
+  }
+  renderAll();
+};
+
+window.addEventListener('DOMContentLoaded', () => sendIpc('init'));
+</script>
+</body>
+</html>

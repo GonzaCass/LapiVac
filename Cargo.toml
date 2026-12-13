@@ -1,8 +1,8 @@
 [package]
 name = "lapivac"
-version = "0.5.0"
+version = "0.5.1"
 edition = "2021"
-description = "LapiVac — Local desktop control center, live LiDAR map, maintenance, and custom voices for robot vacuums"
+description = "LapiVac — Lightweight native Rust desktop control center for robot vacuums"
 license = "MIT"
 
 [[bin]]
@@ -10,8 +10,8 @@ name = "LapiVac"
 path = "src/main.rs"
 
 [dependencies]
-eframe = "0.31"
-egui = "0.31"
+tao = "0.31"
+wry = "0.48"
 image = { version = "0.25", default-features = false, features = ["png"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
