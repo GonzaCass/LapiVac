@@ -1,0 +1,8 @@
+/target/
+*.log
+*.wav
+*.mp3
+*.ogg
+*.zip
+known_hosts
+.env*
